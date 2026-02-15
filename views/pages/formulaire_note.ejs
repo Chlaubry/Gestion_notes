@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body class="container">
+
+<main>
+    <div class="jumbotron">
+        <h1>Créer une note</h1>
+        <form action="" method="POST">
+                <label>Note : </label>
+                <input type="text" name="title"/> <br>
+                <label>Contenu : </label>
+                <input type="text" name="content"/> <br>
+                <input type="submit"/>
+        </form>
+    </div>
+    <div>
+        <ul>
+        <% list.forEach(function(note) { %>
+        <li>
+            <strong><%= note.title %></strong>
+            <%= note.date %>
+            <%= note.content %>
+            <button onclick="supprimerNote('<%= note._id %>')">Supprimer</button>
+        </li>
+    <% }); %>
+        </ul>
+    </div>
+
+</main>
+<script> 
+async function supprimerNote(id) { 
+    await fetch(`/notes/${id}`, { method: "DELETE" }); 
+    window.location.reload(); } 
+    </script>
+
+</body>
+</html>
